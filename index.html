@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worth It Course - Kursus Bahasa Inggris Terbaik di Jambi</title>
+    
+    <!-- Fonts: Poppins (Headings) & Open Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration for Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#064e3b',   /* Hijau Tua */
+                            gold: '#fbbf24',    /* Kuning Emas */
+                            darkGold: '#d97706',
+                            light: '#f0fdf4',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glow': '0 0 15px rgba(251, 191, 36, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles */
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Hexagon Shape Utility */
+        .hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            transition: transform 0.3s ease;
+        }
+        .hexagon:hover {
+            transform: scale(1.05);
+        }
+
+        /* Wood Plank Effect for Levels */
+        .wood-plank {
+            background: linear-gradient(90deg, #8B4513 0%, #A0522D 50%, #8B4513 100%);
+            border: 2px solid #5D4037;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+        }
+        .wood-plank::before, .wood-plank::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #3e2723;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 1px 0 rgba(255,255,255,0.2);
+        }
+        .wood-plank::before { left: 10px; }
+        .wood-plank::after { right: 10px; }
+
+        /* Animation Classes */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #fbbf24, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #064e3b;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #042f2e;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-brand-green/95 backdrop-blur-sm text-white shadow-lg transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo Area -->
+            <a href="#" class="flex items-center space-x-2 group">
+                <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-brand-green font-bold text-xl border-2 border-brand-gold group-hover:rotate-12 transition-transform">
+                    W
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-bold text-lg leading-tight tracking-wide">WORTH IT <span class="text-brand-gold">COURSE</span></span>
+                    <span class="text-[10px] tracking-widest uppercase text-gray-200">Investasi Masa Depan</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 font-heading font-medium text-sm">
+                <a href="#home" class="hover:text-brand-gold transition-colors">Home</a>
+                <a href="#about" class="hover:text-brand-gold transition-colors">Tentang Kami</a>
+                <a href="#program" class="hover:text-brand-gold transition-colors">Program</a>
+                <a href="#fasilitas" class="hover:text-brand-gold transition-colors">Fasilitas</a>
+                <a href="#testimoni" class="hover:text-brand-gold transition-colors">Testimoni</a>
+                <a href="#kontak" class="bg-brand-gold text-brand-green px-5 py-2 rounded-full font-bold hover:bg-white hover:shadow-glow transition-all transform hover:-translate-y-1">
+                    Daftar Sekarang
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-brand-gold focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-green border-t border-green-800">
+            <div class="flex flex-col p-4 space-y-4 font-heading text-center">
+                <a href="#home" class="hover:text-brand-gold">Home</a>
+                <a href="#about" class="hover:text-brand-gold">Tentang Kami</a>
+                <a href="#program" class="hover:text-brand-gold">Program</a>
+                <a href="#fasilitas" class="hover:text-brand-gold">Fasilitas</a>
+                <a href="#kontak" class="bg-brand-gold text-brand-green py-2 rounded font-bold">Daftar Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-24 pb-16 min-h-screen flex items-center overflow-hidden">
+        <!-- Background Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Group of students" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-green via-brand-green/90 to-brand-green/70"></div>
+        </div>
+
+        <div class="container mx-auto px-4 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div class="text-white space-y-6 fade-in-up">
+                <div class="inline-block bg-brand-gold text-brand-green font-bold px-4 py-1 rounded-full text-sm mb-2 transform rotate-2">
+                    <i class="fas fa-star mr-1"></i> Kursus Bahasa Inggris & Bimbel No.1 di Jambi
+                </div>
+                <h1 class="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight">
+                    Bahasa Inggris <br>
+                    <span class="text-brand-gold">INVESTASI CERDAS</span> <br>
+                    untuk MASA DEPAN <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-300">TANPA BATAS</span>
+                </h1>
+                <p class="text-lg text-gray-200 max-w-lg">
+                    Tingkatkan kepercayaan diri dan kemampuan komunikasimu bersama tutor berpengalaman dari Kampung Inggris Pare Kediri.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="#kontak" class="bg-brand-gold text-brand-green font-heading font-black text-lg px-8 py-4 rounded-lg shadow-lg hover:bg-white hover:scale-105 transition-all text-center border-b-4 border-brand-darkGold">
+                        REGISTER NOW <br><span class="text-xs font-normal">Free PLACEMENT TEST</span>
+                    </a>
+                    <a href="https://wa.me/6281359199251" class="border-2 border-white text-white font-heading font-bold text-lg px-8 py-4 rounded-lg hover:bg-white hover:text-brand-green transition-all text-center flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp text-2xl"></i> Chat Admin
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Image Composition -->
+            <div class="hidden md:block relative fade-in-up" style="transition-delay: 200ms;">
+                <!-- Decorative Shapes -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-gold rounded-full opacity-20 blur-3xl animate-pulse"></div>
+                
+                <div class="relative z-10 grid grid-cols-2 gap-4">
+                    <div class="space-y-4 mt-8">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-2xl border-4 border-white transform hover:-rotate-2 transition-transform duration-300 w-full h-48 object-cover" alt="Student 1">
+                        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-2xl border-4 border-white transform hover:rotate-1 transition-transform duration-300 w-full h-40 object-cover" alt="Student 2">
+                    </div>
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-2xl border-4 border-white transform hover:rotate-2 transition-transform duration-300 w-full h-40 object-cover" alt="Student 3">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="rounded-2xl shadow-2xl border-4 border-white transform hover:-rotate-1 transition-transform duration-300 w-full h-56 object-cover" alt="Student 4">
+                    </div>
+                </div>
+                
+                <!-- Floating Badge -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl flex items-center gap-3 animate-bounce" style="animation-duration: 3s;">
+                    <div class="bg-brand-green text-white w-12 h-12 rounded-full flex items-center justify-center text-xl">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-brand-green text-lg">Metode Seru</p>
+                        <p class="text-xs text-gray-500">Kampung Inggris Pare</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Separator -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg class="relative block w-full h-[50px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-gray-50"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About & Director -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <!-- About Text -->
+                <div class="fade-in-up">
+                    <span class="text-brand-green font-bold tracking-wider uppercase mb-2 block">Tentang Kami</span>
+                    <h2 class="font-heading text-3xl font-bold mb-6 text-gray-900">Membangun Generasi <span class="text-brand-green">Cerdas & Percaya Diri</span></h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Worth It Course hadir sebagai solusi pendidikan bahasa Inggris berkualitas di Jambi. Kami mengadopsi metode pembelajaran interaktif dan menyenangkan khas Kampung Inggris Pare Kediri untuk memastikan setiap siswa tidak hanya paham teori, tapi berani berbicara.
+                    </p>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-brand-gold mb-4">
+                        <h4 class="font-bold text-brand-green text-lg mb-2"><i class="fas fa-bullseye mr-2"></i>Visi</h4>
+                        <p class="text-sm text-gray-600">Menjadi lembaga kursus bahasa Inggris terdepan yang menghasilkan generasi cerdas dan percaya diri berbahasa Inggris.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-brand-green">
+                        <h4 class="font-bold text-brand-green text-lg mb-2"><i class="fas fa-rocket mr-2"></i>Misi</h4>
+                        <p class="text-sm text-gray-600">Memberikan pendidikan bahasa Inggris berkualitas dengan metode interaktif dan tutor berpengalaman dari Kampung Inggris Pare Kediri.</p>
+                    </div>
+                </div>
+
+                <!-- Director's Welcome -->
+                <div class="relative fade-in-up" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 bg-brand-green rounded-3xl transform rotate-3 shadow-lg"></div>
+                    <div class="relative bg-white p-8 rounded-3xl shadow-xl border border-gray-100 h-full flex flex-col justify-center">
+                        <div class="w-16 h-16 bg-brand-gold rounded-full flex items-center justify-center text-brand-green text-2xl absolute -top-8 left-8 border-4 border-white shadow-md">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <h3 class="font-heading text-xl font-bold mt-4 mb-4 text-gray-900">Sambutan Direktur</h3>
+                        <p class="text-gray-600 italic mb-6">
+                            "Selamat datang di Worth It Course. Bahasa Inggris bukan sekadar mata pelajaran, tapi kunci untuk membuka pintu dunia. Mari berinvestasi pada kemampuan diri Anda. Bersama kami, belajar bahasa Inggris menjadi pengalaman yang menyenangkan, bukan beban. Let's grow together!"
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Director" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="font-bold text-brand-green">Founder/Direktur</p>
+                                <p class="text-xs text-gray-500">Worth It Course Jambi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News & Activities -->
+            <div class="mt-16">
+                <div class="text-center mb-10">
+                    <h2 class="font-heading text-3xl font-bold text-gray-900">Berita & <span class="text-brand-gold">Kegiatan Terbaru</span></h2>
+                    <div class="h-1 w-20 bg-brand-green mx-auto mt-2 rounded-full"></div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- News 1 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group fade-in-up">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Confident Show" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-brand-gold text-xs font-bold px-3 py-1 rounded text-brand-green">EVENT</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2 group-hover:text-brand-green transition-colors">Confident Show: Public Speaking</h3>
+                            <p class="text-gray-600 text-sm mb-4">Siswa menunjukkan kemampuan berbicara di depan umum dengan percaya diri di akhir periode.</p>
+                            <a href="#" class="text-brand-green font-bold text-sm hover:underline">Baca Selengkapnya &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- News 2 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group fade-in-up" style="transition-delay: 100ms;">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1513258496098-882717dbf58c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Prestasi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-brand-green text-xs font-bold px-3 py-1 rounded text-white">PRESTASI</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2 group-hover:text-brand-green transition-colors">Juara Kompetisi Speech Regional</h3>
+                            <p class="text-gray-600 text-sm mb-4">Siswa Worth It Course berhasil menyabet Juara 1 dalam lomba pidato bahasa Inggris tingkat provinsi.</p>
+                            <a href="#" class="text-brand-green font-bold text-sm hover:underline">Baca Selengkapnya &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- News 3 -->
+                    <div class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all group fade-in-up" style="transition-delay: 200ms;">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="New Class" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4 bg-blue-600 text-xs font-bold px-3 py-1 rounded text-white">INFO</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2 group-hover:text-brand-green transition-colors">Pembukaan Kelas TOEFL Baru</h3>
+                            <p class="text-gray-600 text-sm mb-4">Kuota terbatas! Kelas persiapan TOEFL intensif untuk mengejar beasiswa dibuka bulan depan.</p>
+                            <a href="#" class="text-brand-green font-bold text-sm hover:underline">Baca Selengkapnya &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-brand-green text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#fbbf24 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <span class="text-brand-gold font-bold tracking-widest uppercase">Keunggulan Kami</span>
+                <h2 class="font-heading text-4xl font-extrabold mt-2">WHY CHOOSE US?!!!</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Benefit Item -->
+                <div class="flex flex-col items-center text-center group fade-in-up">
+                    <div class="hexagon w-24 h-24 bg-brand-gold flex items-center justify-center mb-4 group-hover:bg-white transition-colors duration-300">
+                        <i class="fas fa-user-graduate text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Tutor Alumni Pare</h3>
+                    <p class="text-sm text-gray-300">Pengajar berpengalaman lulusan Kampung Inggris.</p>
+                </div>
+                <!-- Benefit Item -->
+                <div class="flex flex-col items-center text-center group fade-in-up" style="transition-delay: 100ms;">
+                    <div class="hexagon w-24 h-24 bg-brand-gold flex items-center justify-center mb-4 group-hover:bg-white transition-colors duration-300">
+                        <i class="fas fa-gamepad text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Metode Interaktif</h3>
+                    <p class="text-sm text-gray-300">Belajar seru, tidak membosankan, dan banyak praktik.</p>
+                </div>
+                <!-- Benefit Item -->
+                <div class="flex flex-col items-center text-center group fade-in-up" style="transition-delay: 200ms;">
+                    <div class="hexagon w-24 h-24 bg-brand-gold flex items-center justify-center mb-4 group-hover:bg-white transition-colors duration-300">
+                        <i class="fas fa-book-open text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Kurikulum Terkonsep</h3>
+                    <p class="text-sm text-gray-300">Materi disusun sistematis untuk kemajuan terukur.</p>
+                </div>
+                <!-- Benefit Item -->
+                <div class="flex flex-col items-center text-center group fade-in-up" style="transition-delay: 300ms;">
+                    <div class="hexagon w-24 h-24 bg-brand-gold flex items-center justify-center mb-4 group-hover:bg-white transition-colors duration-300">
+                        <i class="fas fa-school text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Materi Sekolah</h3>
+                    <p class="text-sm text-gray-300">Membantu pembahasan materi pelajaran sekolah siswa.</p>
+                </div>
+                <!-- Benefit Item -->
+                <div class="flex flex-col items-center text-center group fade-in-up" style="transition-delay: 400ms;">
+                    <div class="hexagon w-24 h-24 bg-brand-gold flex items-center justify-center mb-4 group-hover:bg-white transition-colors duration-300">
+                        <i class="fas fa-microphone-alt text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Public Speaking</h3>
+                    <p class="text-sm text-gray-300">Program "Confident Show" untuk melatih keberanian.</p>
+                </div>
+                <!-- Benefit Item -->
+                <div class="flex flex-col items-center text-center group fade-in-up" style="transition-delay: 500ms;">
+                    <div class="hexagon w-24 h-24 bg-brand-gold flex items-center justify-center mb-4 group-hover:bg-white transition-colors duration-300">
+                        <i class="fas fa-tree text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Lokasi Asri</h3>
+                    <p class="text-sm text-gray-300">Nyaman, tenang, dan mudah diakses di Citra Raya.</p>
+                </div>
+                <!-- Benefit Item -->
+                <div class="flex flex-col items-center text-center group fade-in-up" style="transition-delay: 600ms;">
+                    <div class="hexagon w-24 h-24 bg-brand-gold flex items-center justify-center mb-4 group-hover:bg-white transition-colors duration-300">
+                        <i class="fas fa-clock text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Waktu Fleksibel</h3>
+                    <p class="text-sm text-gray-300">Bebas pilih waktu (S&K berlaku), Sabtu Minggu Buka.</p>
+                </div>
+                <!-- Benefit Item -->
+                 <div class="flex flex-col items-center text-center group fade-in-up" style="transition-delay: 700ms;">
+                    <div class="hexagon w-24 h-24 bg-white flex items-center justify-center mb-4 group-hover:bg-brand-gold transition-colors duration-300">
+                        <i class="fas fa-check text-3xl text-brand-green"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Result Oriented</h3>
+                    <p class="text-sm text-gray-300">Fokus pada hasil nyata kemampuan siswa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs & Levels -->
+    <section id="program" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <!-- Available Classes -->
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="font-heading text-4xl font-bold text-brand-green">Program Kursus <span class="text-brand-darkGold">(Available Class)</span></h2>
+                <p class="text-gray-600 mt-4">Pilih kelas yang paling sesuai dengan kebutuhanmu</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+                <!-- Regular Class Card -->
+                <div class="bg-white rounded-2xl shadow-lg border-t-8 border-brand-green p-8 hover:-translate-y-2 transition-transform duration-300 fade-in-up">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-heading font-bold text-2xl text-gray-800">Regular Class</h3>
+                        <span class="bg-brand-green text-white text-xs px-2 py-1 rounded">Populer</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-6 border-b pb-4">Min. 3 member, 8x Pertemuan/Bulan</p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start"><i class="fas fa-child text-brand-gold mt-1 mr-2"></i> <span class="text-sm"><strong>Preschools:</strong> Fun learning method.</span></li>
+                        <li class="flex items-start"><i class="fas fa-star text-brand-gold mt-1 mr-2"></i> <span class="text-sm"><strong>Beginners:</strong> Dasar untuk pemula.</span></li>
+                        <li class="flex items-start"><i class="fas fa-shapes text-brand-gold mt-1 mr-2"></i> <span class="text-sm"><strong>Kids:</strong> Interaktif khusus SD.</span></li>
+                        <li class="flex items-start"><i class="fas fa-user-friends text-brand-gold mt-1 mr-2"></i> <span class="text-sm"><strong>Teenagers:</strong> Speaking & Grammar (SMP/SMA).</span></li>
+                        <li class="flex items-start"><i class="fas fa-briefcase text-brand-gold mt-1 mr-2"></i> <span class="text-sm"><strong>Adult:</strong> Dewasa/Profesional.</span></li>
+                    </ul>
+                    <a href="#kontak" class="block w-full text-center bg-gray-100 text-brand-green font-bold py-3 rounded-lg hover:bg-brand-green hover:text-white transition-colors">Daftar Sekarang</a>
+                </div>
+
+                <!-- Private Class Card -->
+                <div class="bg-white rounded-2xl shadow-lg border-t-8 border-brand-gold p-8 hover:-translate-y-2 transition-transform duration-300 fade-in-up" style="transition-delay: 100ms;">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-heading font-bold text-2xl text-gray-800">Private Class</h3>
+                        <span class="bg-brand-gold text-brand-green text-xs px-2 py-1 rounded">Intensif</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-6 border-b pb-4">Max. 2 member, Jadwal Fleksibel</p>
+                    <div class="space-y-4 mb-8">
+                        <p class="text-gray-600 text-sm">Pembelajaran intensif dan personal. Materi disesuaikan dengan kecepatan dan kebutuhan siswa secara spesifik.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-sm"><i class="fas fa-check-circle text-brand-green mr-2"></i> Fokus penuh tutor</li>
+                            <li class="flex items-center text-sm"><i class="fas fa-check-circle text-brand-green mr-2"></i> Bebas atur jadwal</li>
+                        </ul>
+                    </div>
+                    <a href="#kontak" class="block w-full text-center bg-brand-gold text-brand-green font-bold py-3 rounded-lg hover:bg-yellow-500 hover:text-white transition-colors">Daftar Sekarang</a>
+                </div>
+
+                <!-- Special Programs Card -->
+                <div class="bg-white rounded-2xl shadow-lg border-t-8 border-blue-500 p-8 hover:-translate-y-2 transition-transform duration-300 fade-in-up" style="transition-delay: 200ms;">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-heading font-bold text-2xl text-gray-800">Special Program</h3>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-6 border-b pb-4">Online & Preparation</p>
+                    <div class="space-y-6 mb-8">
+                        <div>
+                            <h4 class="font-bold text-gray-800 flex items-center"><i class="fas fa-laptop text-blue-500 mr-2"></i> Online Study Club</h4>
+                            <p class="text-xs text-green-600 font-bold mb-1">FREE / GRATIS</p>
+                            <p class="text-xs text-gray-600">Sesi belajar gratis online bersama komunitas.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 flex items-center"><i class="fas fa-file-alt text-blue-500 mr-2"></i> TOEFL Preparation</h4>
+                            <p class="text-xs text-gray-600">Persiapan ujian TOEFL untuk keperluan akademik dan beasiswa.</p>
+                        </div>
+                    </div>
+                    <a href="#kontak" class="block w-full text-center bg-blue-50 text-blue-600 font-bold py-3 rounded-lg hover:bg-blue-500 hover:text-white transition-colors">Daftar Sekarang</a>
+                </div>
+            </div>
+
+            <!-- Visual Path Levels -->
+            <div class="max-w-4xl mx-auto py-10">
+                <h3 class="text-center font-heading font-bold text-3xl mb-12 text-gray-800">Jenjang Belajar</h3>
+                <div class="relative flex flex-col items-center space-y-4">
+                    <!-- Vertical Pole -->
+                    <div class="absolute w-4 bg-[#5D4037] h-full rounded left-1/2 transform -translate-x-1/2 z-0"></div>
+
+                    <!-- Level 1 -->
+                    <div class="relative z-10 w-full md:w-2/3 flex justify-start fade-in-up">
+                        <div class="wood-plank text-white px-8 py-4 rounded-lg transform -rotate-2 hover:rotate-0 transition-transform w-full md:w-3/4 text-center cursor-pointer">
+                            <h4 class="font-bold text-xl text-yellow-100">PAUD / TK / SD</h4>
+                            <p class="text-sm opacity-90">Fun Learning & Games</p>
+                        </div>
+                    </div>
+
+                    <!-- Level 2 -->
+                    <div class="relative z-10 w-full md:w-2/3 flex justify-end fade-in-up">
+                        <div class="wood-plank text-white px-8 py-4 rounded-lg transform rotate-2 hover:rotate-0 transition-transform w-full md:w-3/4 text-center cursor-pointer">
+                            <h4 class="font-bold text-xl text-yellow-100">SMP / SMA / MAHASISWA</h4>
+                            <p class="text-sm opacity-90">Academic Focus & Speaking</p>
+                        </div>
+                    </div>
+
+                    <!-- Level 3 -->
+                    <div class="relative z-10 w-full md:w-2/3 flex justify-start fade-in-up">
+                        <div class="wood-plank text-white px-8 py-4 rounded-lg transform -rotate-1 hover:rotate-0 transition-transform w-full md:w-3/4 text-center cursor-pointer">
+                            <h4 class="font-bold text-xl text-yellow-100">UMUM</h4>
+                            <p class="text-sm opacity-90">Daily Conversation for Adults</p>
+                        </div>
+                    </div>
+
+                    <!-- Level 4 -->
+                    <div class="relative z-10 w-full md:w-2/3 flex justify-end fade-in-up">
+                        <div class="wood-plank text-white px-8 py-4 rounded-lg transform rotate-1 hover:rotate-0 transition-transform w-full md:w-3/4 text-center cursor-pointer">
+                            <h4 class="font-bold text-xl text-yellow-100">PROFESI (ESP)</h4>
+                            <p class="text-sm opacity-90">English for Specific Purposes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities & Schedule -->
+    <section id="fasilitas" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Facilities List -->
+                <div class="lg:w-2/3">
+                    <h2 class="font-heading text-3xl font-bold mb-8 text-brand-green border-l-8 border-brand-gold pl-4">Fasilitas Nyaman</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="relative rounded-lg overflow-hidden group h-48 fade-in-up">
+                            <img src="https://images.unsplash.com/photo-1577896334614-53c8ef76313a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Ruang Kelas AC" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="text-white font-bold text-lg">Ruang Kelas Ber-AC</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-lg overflow-hidden group h-48 fade-in-up">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Multimedia" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="text-white font-bold text-lg">Multimedia Projector</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-lg overflow-hidden group h-48 fade-in-up">
+                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Outdoor" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="text-white font-bold text-lg">Outdoor Study Area</span>
+                            </div>
+                        </div>
+                        <div class="relative rounded-lg overflow-hidden group h-48 fade-in-up">
+                            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Library" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="text-white font-bold text-lg">Mini Library & WiFi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Box -->
+                <div class="lg:w-1/3 fade-in-up" style="transition-delay: 200ms;">
+                    <div class="bg-brand-green text-white rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-brand-gold rounded-full opacity-20"></div>
+                        <h3 class="font-heading font-bold text-2xl mb-4 text-center border-b border-brand-gold/30 pb-4">Jadwal Operasional</h3>
+                        
+                        <div class="text-center mb-6">
+                            <span class="block text-sm opacity-80">Buka Setiap:</span>
+                            <span class="font-bold text-2xl text-brand-gold">SELASA - MINGGU</span>
+                            <span class="block text-xs mt-1">(Senin Libur)</span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-center mb-2">Pilihan Shift Belajar:</h4>
+                            <div class="flex justify-between items-center bg-white/10 px-3 py-2 rounded">
+                                <span>Shift 1</span> <span class="font-mono font-bold text-brand-gold">08.00 - 09.30</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white/10 px-3 py-2 rounded">
+                                <span>Shift 2</span> <span class="font-mono font-bold text-brand-gold">09.30 - 11.00</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white/10 px-3 py-2 rounded">
+                                <span>Shift 3</span> <span class="font-mono font-bold text-brand-gold">13.00 - 14.30</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white/10 px-3 py-2 rounded">
+                                <span>Shift 4</span> <span class="font-mono font-bold text-brand-gold">14.30 - 16.00</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-white/10 px-3 py-2 rounded">
+                                <span>Shift 5</span> <span class="font-mono font-bold text-brand-gold">16.15 - 17.45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery (Hexagon Grid) -->
+    <section class="py-16 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-4 text-center mb-10">
+            <h2 class="font-heading text-3xl font-bold text-gray-900">Galeri <span class="text-brand-gold">Keseruan</span></h2>
+        </div>
+        
+        <!-- Hexagon Gallery Container -->
+        <div class="flex flex-wrap justify-center items-center gap-4 max-w-6xl mx-auto p-4">
+             <!-- Hex Item 1 -->
+             <div class="w-40 h-44 md:w-56 md:h-64 relative hexagon bg-gray-200 fade-in-up">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="absolute inset-0 w-full h-full object-cover">
+             </div>
+             <!-- Hex Item 2 -->
+             <div class="w-40 h-44 md:w-56 md:h-64 relative hexagon bg-gray-200 -mt-20 md:-mt-0 fade-in-up" style="transition-delay: 100ms;">
+                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="absolute inset-0 w-full h-full object-cover">
+             </div>
+             <!-- Hex Item 3 -->
+             <div class="w-40 h-44 md:w-56 md:h-64 relative hexagon bg-gray-200 fade-in-up" style="transition-delay: 200ms;">
+                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="absolute inset-0 w-full h-full object-cover">
+             </div>
+             <!-- Hex Item 4 -->
+             <div class="w-40 h-44 md:w-56 md:h-64 relative hexagon bg-gray-200 -mt-20 md:-mt-0 fade-in-up" style="transition-delay: 300ms;">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="absolute inset-0 w-full h-full object-cover">
+             </div>
+             <!-- Hex Item 5 -->
+             <div class="w-40 h-44 md:w-56 md:h-64 relative hexagon bg-gray-200 fade-in-up" style="transition-delay: 400ms;">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="absolute inset-0 w-full h-full object-cover">
+             </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimoni" class="py-16 bg-brand-green relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-center font-heading text-3xl font-bold text-white mb-12">Apa Kata <span class="text-brand-gold">Mereka?</span></h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimoni 1 -->
+                <div class="bg-white p-8 rounded-tr-3xl rounded-bl-3xl shadow-xl fade-in-up">
+                    <div class="flex text-brand-gold mb-4 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 text-sm">"Belajar di Worth It Course seru banget! Tutornya asik kayak temen sendiri, materinya gampang dipahami. Sekarang aku udah berani ngomong sama bule!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-10 h-10 rounded-full border-2 border-brand-green">
+                        <div>
+                            <p class="font-bold text-sm text-gray-800">Sarah A.</p>
+                            <p class="text-xs text-gray-500">Siswa SMA</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimoni 2 -->
+                <div class="bg-white p-8 rounded-tr-3xl rounded-bl-3xl shadow-xl fade-in-up" style="transition-delay: 100ms;">
+                    <div class="flex text-brand-gold mb-4 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 text-sm">"Metode Kampung Inggris-nya kerasa banget. Lingkungannya mendukung untuk praktik. Score TOEFL saya naik signifikan setelah kursus di sini."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-brand-green">
+                        <div>
+                            <p class="font-bold text-sm text-gray-800">Rizky P.</p>
+                            <p class="text-xs text-gray-500">Mahasiswa</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimoni 3 -->
+                <div class="bg-white p-8 rounded-tr-3xl rounded-bl-3xl shadow-xl fade-in-up" style="transition-delay: 200ms;">
+                    <div class="flex text-brand-gold mb-4 text-sm">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6 text-sm">"Tempatnya nyaman dan bersih. Anak saya yang tadinya malu-malu sekarang jadi aktif banget kalau ada pelajaran bahasa Inggris."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-10 h-10 rounded-full border-2 border-brand-green">
+                        <div>
+                            <p class="font-bold text-sm text-gray-800">Ibu Ratna</p>
+                            <p class="text-xs text-gray-500">Orang Tua Siswa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section id="kontak" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <div class="grid lg:grid-cols-2">
+                    <!-- Contact Info & Map -->
+                    <div class="p-10 bg-brand-green text-white relative">
+                        <h2 class="font-heading text-3xl font-bold mb-6">Hubungi Kami</h2>
+                        <ul class="space-y-6 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-brand-gold text-xl mt-1 mr-4"></i>
+                                <span class="text-sm opacity-90">Ruko Perkantoran Boulevard Blok A08/12, Citra Raya City Jambi, Kec. Jaluko, Kab. Muaro Jambi</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fab fa-whatsapp text-brand-gold text-xl mr-4"></i>
+                                <span class="text-lg font-bold">0813 5919 9251</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-globe text-brand-gold text-xl mr-4"></i>
+                                <span>www.kursusjambi.com</span>
+                            </li>
+                        </ul>
+
+                        <!-- Map Embed -->
+                        <div class="w-full h-64 rounded-lg overflow-hidden shadow-lg border-2 border-brand-gold">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.221591147879!2d103.5416053!3d-1.6156327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e25879a9307409b%3A0x6c6e75525049405d!2sRuko%20Boulevard%20CitraRaya%20City!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+
+                        <!-- Supported By -->
+                        <div class="mt-8 pt-6 border-t border-green-700">
+                            <p class="text-xs mb-2 text-center opacity-70">Supported By:</p>
+                            <div class="flex justify-center items-center gap-4 bg-white p-2 rounded">
+                                <!-- Placeholder for Citra Raya Logo -->
+                                <div class="text-brand-green font-bold text-xl uppercase tracking-tighter">
+                                    <i class="fas fa-city"></i> CitraRaya <span class="text-orange-500">City</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="p-10">
+                        <h3 class="font-heading text-2xl font-bold text-gray-800 mb-2">Daftar / Tanya Sekarang</h3>
+                        <p class="text-gray-500 text-sm mb-6">Isi formulir ini untuk mendapatkan info placement test gratis!</p>
+                        
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none" placeholder="Masukkan nama Anda">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">No. HP / WA</label>
+                                    <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none" placeholder="0812...">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                    <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none" placeholder="email@contoh.com">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Program yang Diminati</label>
+                                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none">
+                                    <option>Regular Class</option>
+                                    <option>Private Class</option>
+                                    <option>Online Study Club</option>
+                                    <option>TOEFL Preparation</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Pesan</label>
+                                <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-green focus:border-transparent outline-none h-24" placeholder="Ada pertanyaan khusus?"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-brand-gold text-brand-green font-bold py-3 rounded-lg hover:bg-yellow-500 transition-colors shadow-lg transform hover:-translate-y-1">
+                                KIRIM PESAN <i class="fas fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center justify-center mb-8">
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-brand-green font-bold text-3xl border-4 border-brand-gold mb-4">
+                    W
+                </div>
+                <h3 class="font-heading font-bold text-2xl tracking-wider">WORTH IT <span class="text-brand-gold">COURSE</span></h3>
+                <p class="text-gray-400 text-sm mt-2">Investasi Cerdas untuk Masa Depan Tanpa Batas</p>
+            </div>
+            
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-gold hover:text-brand-green transition-all">
+                    <i class="fab fa-instagram text-xl"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+                    <i class="fab fa-facebook-f text-xl"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-black hover:text-white border border-gray-700 hover:border-white transition-all">
+                    <i class="fab fa-tiktok text-xl"></i>
+                </a>
+            </div>
+            
+            <p class="text-center text-brand-gold font-bold mb-8">Follow us @WORTHITCOURSE</p>
+
+            <div class="border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
+                &copy; 2024 Worth It Course Jambi. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-xl', 'py-2');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.remove('shadow-xl', 'py-2');
+                navbar.classList.add('py-3');
+            }
+        });
+
+        // Intersection Observer for Fade In Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
